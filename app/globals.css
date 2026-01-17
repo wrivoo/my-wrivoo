@@ -1,26 +1,166 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* ================================
+   Theme Tokens (Ultra Dark)
+================================ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.625rem;
+
+  /* Core Black Scale */
+  --black-true: #000000;
+  --black-950: #070708;
+  --black-900: #0b0c0d;
+  --black-850: #0f1012;
+  --black-800: #131416;
+  --black-750: #17181b;
+
+  /* Background & Foreground */
+  --background: var(--black-950);
+  --foreground: #e6e7e9;
+
+  /* Surfaces */
+  --card: var(--black-800);
+  --card-foreground: #e6e7e9;
+
+  --popover: var(--black-800);
+  --popover-foreground: #e6e7e9;
+
+  --secondary: var(--black-750);
+  --secondary-foreground: #b2b6bc;
+
+  --accent: var(--black-750);
+  --accent-foreground: #e6e7e9;
+
+  /* Primary */
+  --primary: #e6e7e9;
+  --primary-foreground: var(--black-900);
+
+  /* Muted */
+  --muted: var(--black-800);
+  --muted-foreground: #8a8f98;
+
+  /* Status */
+  --success: #22c55e;
+  --error: #ef4444;
+  --warning: #eab308;
+  --info: #3b82f6;
+
+  --destructive: #ef4444;
+
+  /* Borders / Inputs */
+  --border: #1d1f23;
+  --input: #1d1f23;
+  --ring: #2a2d33;
+
+  /* Charts */
+  --chart-1: #9ca3af;
+  --chart-2: #22c55e;
+  --chart-3: #6b7280;
+  --chart-4: #e6e7e9;
+  --chart-5: #facc15;
+
+  /* Sidebar */
+  --sidebar: var(--black-850);
+  --sidebar-foreground: #e6e7e9;
+  --sidebar-primary: #e6e7e9;
+  --sidebar-primary-foreground: var(--black-900);
+  --sidebar-accent: var(--black-750);
+  --sidebar-accent-foreground: #e6e7e9;
+  --sidebar-border: #1d1f23;
+  --sidebar-ring: #2a2d33;
 }
+
+/* ================================
+   Tailwind Theme Bridge
+================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-rubik-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ================================
+   Base Styles
+================================ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ================================
+   Scrollbar
+================================ */
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background-color: #ffffff;
+  color: #0b0c0d;
+}
+
+::-moz-selection {
+  background-color: #ffffff;
+  color: #0b0c0d;
+}
+
+/* ================================
+   Inputs
+================================ */
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
 }
